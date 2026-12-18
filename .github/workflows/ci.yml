@@ -21,10 +21,10 @@ jobs:
         run: sleep 15
 
       - name: Test health endpoint
-        run: curl -f http://localhost:5000/health
+        run: curl -f http://localhost:8080/health
 
       - name: Test home page
-        run: curl -f http://localhost:5000/
+        run: curl -f http://localhost:8080/
 
       - name: Show container logs if failed
         if: failure()
