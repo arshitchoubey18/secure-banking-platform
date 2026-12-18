@@ -1,0 +1,35 @@
+name: Banking App CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and start containers
+        run: docker compose up -d --build
+
+      - name: Wait for app to start
+        run: sleep 15
+
+      - name: Test health endpoint
+        run: curl -f http://localhost:5000/health
+
+      - name: Test home page
+        run: curl -f http://localhost:5000/
+
+      - name: Show container logs if failed
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
